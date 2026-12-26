@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진로 버디 학부모 베타 테스터 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f6fb;--surface:#fff;--ink:#18223d;--ink-2:#56607a;--line:#dfe4ee;--accent:#3b5bdb;--soft:#e6ebff;--grow:#f2a900;--grow-soft:#fff4d6;--good:#1f8a5b;--warn:#c2410c;--warn-soft:#fff1e8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#10141f;--surface:#181e2c;--ink:#e8ecf6;--ink-2:#a3acc2;--line:#2a3246;--accent:#8ea2ff;--soft:#232c4d;--grow:#ffc44d;--grow-soft:#3a3016;--good:#5fd39c;--warn:#ff9a62;--warn-soft:#3b2418;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:0 18px 64px}
+a{color:var(--accent)}
+.hero{text-align:center;padding:40px 6px 22px}
+.hero h1{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:10px 0 8px}
+.hero p{color:var(--ink-2);margin:0 auto;max-width:560px}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--grow-soft);color:#8a6100}
+@media (prefers-color-scheme:dark){.badge{color:var(--grow)}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:8px 0 20px;font-size:14.5px}
+nav.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:24px}
+@media (max-width:520px){nav.toc ol{columns:1}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;margin:16px 0;scroll-margin-top:12px}
+section h2{font-size:21px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+section h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+section h3{font-size:17px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 48px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--paper)}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.note{border-left:4px solid var(--grow);background:var(--grow-soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.box b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.stat{font-family:Jua,sans-serif;font-size:22px;color:var(--accent)}
+.src{font-size:12.5px;color:var(--ink-2)}
+.fill{background:var(--grow-soft);border:1px dashed #b58b00;border-radius:6px;padding:0 6px;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--paper)}
+details summary{cursor:pointer;font-weight:700}
+form.apply{display:grid;gap:10px;margin-top:8px}
+form.apply label{display:grid;gap:4px;font-weight:600;font-size:14.5px}
+form.apply input,form.apply select,form.apply textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+form.apply .check{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+form.apply .check input{width:20px;height:20px;margin-top:3px}
+#apOut{display:none;gap:8px}
+#apOut textarea{min-height:170px;font-size:14px}
+.err{color:var(--warn);font-weight:600;min-height:1.2em;margin:0}
+.tabs6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:520px){.tabs6{grid-template-columns:repeat(2,1fr)}}
+.tabs6 .box{font-size:14.5px}
+footer{color:var(--ink-2);font-size:13px;text-align:center;margin-top:28px}
+@media print{body{background:#fff}section{break-inside:avoid;border-color:#ccc}.cta,nav.toc,form.apply{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <span class="badge">학부모 베타 테스터 모집</span>
+    <h1>우리 아이 곁의 진로 친구,<br>진로 버디</h1>
+    <p>초등학생부터 취업 준비생까지, AI 버디가 아이의 관심과 강점을 함께 찾고 다음 걸음을 같이 고민해요. 정식 출시 전에 보호자님과 함께 다듬고 싶어요.</p>
+    <div class="cta">
+      <a class="btn primary" href="./" target="_blank" rel="noopener">앱 열기</a>
+      <a class="btn" href="https://forms.gle/AbygyuGsBRNHi4xi6" target="_blank" rel="noopener">테스터 신청</a>
+      <a class="btn" href="#signup">Claude 가입 방법</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="목차"><b>목차</b>
+    <ol>
+      <li><a href="#why">왜 만들었나요</a></li>
+      <li><a href="#who">이런 분을 찾아요</a></li>
+      <li><a href="#signup">Claude 가입하기(무료)</a></li>
+      <li><a href="#apply">테스터 신청하기</a></li>
+      <li><a href="#open">앱 열고 시작하기</a></li>
+      <li><a href="#use">아이와 함께 쓰는 법</a></li>
+      <li><a href="#parent">보호자 모드</a></li>
+      <li><a href="#safe">안전과 개인정보</a></li>
+      <li><a href="#test">테스트 부탁드려요</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol>
+  </nav>
+
+  <section id="why">
+    <h2><span class="n">1</span>왜 만들었나요</h2>
+    <p>"커서 뭐 하고 싶어?"라는 질문에 대답하기가 점점 어려워지고 있어요.</p>
+    <div class="grid2">
+      <div class="box"><span class="stat">78.1%</span><br>희망직업이 있는 초등학생 비율(2025). 10년 전 91.3%에서 줄었어요. 중학생은 59.9%예요.</div>
+      <div class="box"><span class="stat">1억 7천만 개</span><br>2030년까지 새로 생길 일자리 전망. 9천2백만 개는 사라지거나 바뀌어요.</div>
+    </div>
+    <p class="src">출처: 한국교육개발원 진로교육 현황조사(뉴시스 보도), 세계경제포럼 「Future of Jobs 2025」</p>
+    <p>2025년부터 고교학점제가 시작되어 고1부터 진로에 따라 과목을 골라야 해요. 그래서 중학생 때부터 "내가 무엇을 좋아하고 잘하는지" 알아가는 시간이 더 중요해졌어요. 진로 버디는 그 시간을 아이 곁에서 함께하려고 만든 앱이에요.</p>
+    <h3>진로 버디가 하는 일</h3>
+    <ul>
+      <li><b>대화로 알아가기</b> AI 버디가 아이의 이야기를 듣고, 근거가 있을 때만 '스탯'(탐구·창의·소통 등 8가지 힘)을 올려줘요.</li>
+      <li><b>직업 찾기</b> 아이의 흥미·관심사·스탯에 맞는 직업을 보여주고, 그 일에 필요한 힘과 지금의 차이를 알려줘요.</li>
+      <li><b>해보기</b> 학년·시기별 할 일, 과학관·박물관 같은 공공 체험처 탐험 스탬프, 활동 기록과 소감 쓰기.</li>
+      <li><b>재미있게</b> 버디가 자라고, 직업 도감을 채우고, 아이템을 모아요. 대화 시간이 아니라 '해본 일'로만 보상해요.</li>
+      <li><b>보호자와 함께</b> 보호자는 대화 내용 없이 성장 요약을 보고, 이번 주 대화 질문과 보호자가 해볼 일을 받아요.</li>
+    </ul>
+    <div class="note"><b>지키는 약속</b> 학생은 영구 무료, 광고 없음, 결정은 아이가, 대화 내용은 아이만, 위기 신호는 전문기관과 사람에게 연결, 취업하면 축하하며 '졸업'.</div>
+  </section>
+
+  <section id="who">
+    <h2><span class="n">2</span>이런 분을 찾아요</h2>
+    <ul>
+      <li>초등 4학년 ~ 고등학생(대학생·취업 준비 청년도 가능) 자녀를 둔 <b>만 18세 이상 보호자</b></li>
+      <li>약 2주 동안, 일주일에 2~3번 아이와 10~20분 써볼 수 있는 분</li>
+      <li>좋았던 점, 불편했던 점을 앱의 '문제 신고'나 쪽지로 알려주실 수 있는 분</li>
+    </ul>
+    <h3>준비물</h3>
+    <div class="grid2">
+      <div class="box"><b>휴대폰</b>Claude 가입 때 문자 인증번호를 받아요.</div>
+      <div class="box"><b>이메일 또는 구글 계정</b>Claude 가입과 앱 초대에 써요.</div>
+    </div>
+  </section>
+
+  <section id="signup">
+    <h2><span class="n">3</span>Claude 가입하기 (무료, 약 5분)</h2>
+    <p>진로 버디는 AI 회사 Anthropic의 <b>Claude</b> 위에서 동작해요. 보호자님의 Claude 계정으로 앱을 열고, AI 대화도 그 계정의 무료 사용량으로 해요.</p>
+    <ol class="steps">
+      <li>휴대폰이나 컴퓨터 브라우저(크롬·사파리·엣지)에서 <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>에 들어가요.</li>
+      <li><b>Google로 계속하기</b>를 누르거나, 이메일을 입력하고 <b>이메일로 계속하기</b>를 눌러요. 이메일로 하면 받은편지함에 온 로그인 링크를 눌러요.</li>
+      <li>휴대폰 번호를 입력하고, 문자로 온 <b>6자리 인증번호</b>를 넣어요.</li>
+      <li>이름 등 간단한 정보를 넣고 약관에 동의하면 끝이에요. 유료 플랜은 고르지 않아도 돼요(무료로 충분해요).</li>
+      <li>가입한 <b>이메일 주소</b>를 메모해 두세요. 테스터 신청과 앱 초대에 필요해요.</li>
+    </ol>
+    <div class="warn"><b>꼭 알아두세요</b>
+      <ul>
+        <li>Claude 계정은 <b>만 18세 이상</b>만 만들 수 있어요. 아이 계정을 따로 만들지 말고, <b>보호자 계정 하나</b>로 앱 안에서 자녀 프로필을 나눠 써요.</li>
+        <li>인증한 휴대폰 번호는 나중에 바꿀 수 없고, 번호 하나로 계정은 3개까지 인증돼요. 인터넷 전화·가상 번호는 안 돼요.</li>
+        <li>무료 계정은 하루 사용량에 한도가 있어요. 한도에 닿으면 AI 대화가 잠시 쉬고, 퀴즈·도감·기록 등은 그대로 쓸 수 있어요.</li>
+      </ul>
+    </div>
+    <p class="src">참고: <a href="https://support.claude.com/ko/articles/8287232" target="_blank" rel="noopener">Claude 고객센터 · 휴대폰 번호 확인</a></p>
+  </section>
+
+  <section id="apply">
+    <h2><span class="n">4</span>테스터 신청하기</h2>
+    <p><b>누구나 신청할 수 있어요.</b> 로그인이나 초대 없이 구글 폼으로 1분이면 끝나요. 운영자가 확인 후 적어 주신 이메일로 Claude 초대와 이용 안내를 보내 드려요.</p>
+    <div class="cta"><a class="btn primary" href="https://forms.gle/AbygyuGsBRNHi4xi6" target="_blank" rel="noopener">구글 폼으로 테스터 신청하기</a></div>
+    <p>신청 전에 먼저 구경해 보고 싶다면 <a href="./" target="_blank" rel="noopener">앱 링크</a>를 열어 첫 화면의 '데모 가족으로 1분 둘러보기'를 눌러 보세요.</p>
+    <table>
+      <tr><th>방식</th><th>체험 테스터</th><th>정식 테스터</th></tr>
+      <tr><td>쓸 수 있는 기능</td><td>모든 기능</td><td>모든 기능</td></tr>
+      <tr><td>기록 저장</td><td>그 브라우저에 저장(기기를 바꾸면 '백업 파일'로 옮겨요)</td><td>Claude 계정에 저장(어느 기기에서나 이어져요)</td></tr>
+      <tr><td>인원</td><td>여유 있음</td><td>소수(운영자가 따로 초대)</td></tr>
+    </table>
+    <p class="src">신청 정보(호칭, 이메일 등)는 운영자만 볼 수 있고, 초대와 테스트 안내에만 쓰고 베타가 끝나면 지워요.</p>
+  </section>
+
+  <section id="open">
+    <h2><span class="n">5</span>앱 열고 시작하기</h2>
+    <ol class="steps">
+      <li><a href="./" target="_blank" rel="noopener">앱 주소</a>를 열어요. 로그인 전에도 데모와 신청은 바로 할 수 있어요. 우리 가족 기록을 시작하려면 <b>가입한 Claude 계정으로 로그인</b>해요(정식 테스터는 초대 메일의 버튼으로 열어요).</li>
+      <li>처음 화면에서 <b>'데모 가족으로 1분 둘러보기'</b>를 먼저 눌러보세요. PIN 없이 샘플 자녀 2명으로 모든 화면을 구경할 수 있고, 아무것도 저장되지 않아요.</li>
+      <li>둘러봤다면 '데모 나가기' → <b>'우리 가족 시작하기'</b> → 보호자 PIN(4자리, 아이가 모르는 번호)을 만들어요.</li>
+      <li><b>자녀를 추가</b>해요. 아이와 함께 별명·학년·관심사를 고르고, 마지막에 아이가 직접 자기 PIN을 정해요. 형제자매가 있으면 '자녀 추가'로 한 명씩 더 만들어요.</li>
+    </ol>
+    <div class="note"><b>홈 화면에 추가하면 앱처럼 써요</b> 아이폰 사파리: 공유 버튼 → '홈 화면에 추가' · 안드로이드 크롬: 오른쪽 위 ⋮ → '홈 화면에 추가'</div>
+    <p>처음 AI 버디와 대화할 때 Claude가 "이 페이지가 AI를 써도 될까요?"라고 물어요. <b>허용</b>을 누르면 버디가 대답하기 시작해요. 보호자 계정의 사용량으로 동작해요.</p>
+  </section>
+
+  <section id="use">
+    <h2><span class="n">6</span>아이와 함께 쓰는 법</h2>
+    <p>"누가 쓰나요?" 화면에서 아이가 자기 프로필을 누르고 PIN을 넣어요. 아래 6개 탭이 있어요.</p>
+    <div class="tabs6">
+      <div class="box"><b>버디</b>오늘 있었던 일, 고민, 궁금한 직업을 이야기해요. 마음 날씨도 고를 수 있어요.</div>
+      <div class="box"><b>모험</b>버디 성장, 직업 퀴즈, 직업 도감, 탐험 지도(스탬프), 가방(아이템), 이번 주 퀘스트.</div>
+      <div class="box"><b>스탯</b>8가지 힘과 흥미 유형. 왜 올랐는지 근거를 볼 수 있고, 아이가 직접 고칠 수도 있어요.</div>
+      <div class="box"><b>진로</b>나에게 어울릴 수 있는 직업, 필요한 힘과 지금의 차이, '목표로 정하기'.</div>
+      <div class="box"><b>성장</b>학년·시기별 할 일, 목표를 위한 할 일, 주변 체험·행사.</div>
+      <div class="box"><b>기록</b>해본 일과 느낀 점. 기록이 쌓이면 스탯의 근거가 되고 나중에 포트폴리오가 돼요.</div>
+    </div>
+    <ul>
+      <li>다 쓰면 오른쪽 위 <b>⇄(잠그기)</b>를 눌러요. 10분 넘게 자리를 비워도 자동으로 잠겨요.</li>
+      <li>아이가 힘들어 보이면 '쉬어가기'가 켜지고, 버디가 할 일 이야기를 먼저 꺼내지 않아요.</li>
+      <li>아이가 PIN을 잊으면 'PIN을 잊었어' → 보호자 PIN 확인 → 아이가 새 PIN을 정해요.</li>
+    </ul>
+  </section>
+
+  <section id="parent">
+    <h2><span class="n">7</span>보호자 모드</h2>
+    <p>"누가 쓰나요?" 화면의 <b>'보호자 모드'</b>를 누르고 보호자 PIN을 넣어요.</p>
+    <ul>
+      <li><b>안전 상태</b> 위험 신호가 있으면 내용 없이 수준과 날짜만 보여주고, 오늘 할 일과 전문기관 연락처(1388·109·112 등)를 안내해요.</li>
+      <li><b>한눈에·스탯·진로 요약</b> 함께한 날, 활동 기록, 자란 힘, 흥미 유형, 목표 직업.</li>
+      <li><b>이번 주 대화 가이드</b> 아이에게 건넬 질문, 대화 원칙, 피하면 좋은 말. AI 맞춤 가이드도 만들 수 있어요.</li>
+      <li><b>보호자가 해볼 일</b> 학년에 맞는 체크리스트(체험 함께 가기, 진로검사 결과 이야기하기 등).</li>
+      <li><b>백업·복원</b> 매일 자동 백업, 백업 파일 내려받기·복원. 체험 테스터는 기기를 바꿀 때 이걸로 옮겨요.</li>
+    </ul>
+    <div class="note">만 14세 이상 자녀는 스탯·활동 제목·마음 날씨를 보호자에게 보여줄지 스스로 정해요. 아이의 선택을 존중해 주세요.</div>
+  </section>
+
+  <section id="safe">
+    <h2><span class="n">8</span>안전과 개인정보</h2>
+    <ul>
+      <li><b>대화 내용은 아이만 봐요.</b> 보호자 모드에도 대화와 소감은 나오지 않아요. 아이가 솔직하게 이야기할 수 있도록요.</li>
+      <li><b>위험 신호는 이중으로 살펴요.</b> 자해·자살 같은 표현이 보이면 버디가 바로 상담 연락처를 안내하고, 보호자에게는 내용 없이 '안전 확인 필요'만 알려요. 아이의 안전을 위해 일부 상황은 보호자 대신 전문기관을 먼저 안내해요.</li>
+      <li><b>실명은 필요 없어요.</b> 별명·학년·지역(시·도)·관심사와 아이가 남긴 기록만 저장해요. 광고나 제3자 제공에 쓰지 않아요.</li>
+      <li><b>저장 위치</b> 정식 테스터는 보호자님의 Claude 계정 저장 공간, 체험 테스터는 그 브라우저에 저장돼요. 언제든 내보내고 지울 수 있어요.</li>
+      <li><b>진로 버디는 의료·상담 서비스가 아니에요.</b> 진단이나 치료를 하지 않고, 필요할 때 전문기관으로 연결해요.</li>
+      <li>베타 기간 신청 정보(이메일)는 초대와 안내에만 쓰고, 베타가 끝나면 지워요.</li>
+    </ul>
+    <div class="warn">지금 아이가 위험하다면 앱보다 먼저 <b>112·119</b>, 자살예방 상담전화 <b>109</b>, 청소년상담 <b>1388</b>에 연락해 주세요(24시간).</div>
+  </section>
+
+  <section id="test">
+    <h2><span class="n">9</span>테스트 부탁드려요 (2주)</h2>
+    <ol>
+      <li>데모 가족으로 둘러보기</li>
+      <li>우리 가족 만들기(보호자 PIN, 자녀 프로필)</li>
+      <li>아이가 버디와 3번 이상 대화하기</li>
+      <li>활동 기록 1개, 탐험 스탬프 1개 남기기</li>
+      <li>보호자 모드의 '이번 주 대화 가이드'로 아이와 한 번 이야기하기</li>
+      <li>불편하거나 이상한 점은 앱의 <b>'문제 신고'</b>로 알려주기</li>
+    </ol>
+    <p>보내주신 신고는 매일 새벽 모아서 고치고, 무엇을 고쳤는지 <a href="./patches.html" target="_blank" rel="noopener">패치 노트</a>에 공개해요.</p>
+  </section>
+
+  <section id="faq">
+    <h2><span class="n">10</span>자주 묻는 질문</h2>
+    <details><summary>정말 무료인가요?</summary><p>네. 학생과 보호자에게 비용을 받지 않아요. AI 대화는 보호자님 Claude 무료 계정의 사용량을 써요.</p></details>
+    <details><summary>아이 혼자 써도 되나요?</summary><p>보호자 계정으로 로그인한 화면에서 아이 프로필로 써요. 처음 시작과 자녀 추가는 보호자와 함께 해주세요. 만 14세 미만은 보호자 동의가 필요해요.</p></details>
+    <details><summary>아이에게 Claude 계정을 만들어 줘도 되나요?</summary><p>안 돼요. Claude 계정은 만 18세 이상만 만들 수 있어요. 보호자 계정 하나로 형제자매 모두 각자 프로필을 쓰면 돼요.</p></details>
+    <details><summary>"페이지를 찾을 수 없습니다"가 떠요.</summary><p>링크가 아직 공개되지 않았거나, 초대받은 이메일과 다른 Claude 계정으로 로그인한 경우예요. <a href="https://forms.gle/AbygyuGsBRNHi4xi6" target="_blank" rel="noopener">구글 폼</a>으로 신청해 주시면 확인 후 열어드릴게요.</p></details>
+    <details><summary>"불러오는 중"에서 오래 멈춰요.</summary><p>새로고침해 보세요. 계속되면 화면의 '문제 신고'를 눌러주세요. 진단 정보가 함께 와서 원인을 찾는 데 큰 도움이 돼요.</p></details>
+    <details><summary>휴대폰과 컴퓨터에서 이어서 쓸 수 있나요?</summary><p>정식 테스터는 같은 Claude 계정이면 이어져요. 체험 테스터는 보호자 모드 › 백업·복원 › '백업 파일 내려받기' 후 다른 기기에서 '백업 파일로 복원'해 주세요.</p></details>
+    <details><summary>AI 버디가 대답을 안 해요.</summary><p>처음 대화할 때 나오는 '허용'을 눌렀는지 확인해 주세요. 무료 사용량을 다 쓰면 잠시 쉬어야 해요. 그동안 퀴즈·도감·기록은 그대로 쓸 수 있어요.</p></details>
+    <details><summary>테스트를 그만두고 싶어요.</summary><p>보호자 모드 › 관리 › '가족 데이터 모두 지우기'로 언제든 지울 수 있어요. 운영자에게 알려주시면 초대도 거둘게요.</p></details>
+  </section>
+
+  <section id="contact">
+    <h2><span class="n">✉</span>문의</h2>
+    <p>신청: <a href="https://forms.gle/AbygyuGsBRNHi4xi6" target="_blank" rel="noopener">구글 폼</a> · 문의: <span class="fill">[모집 글의 연락처(카페 쪽지)]</span></p>
+    <p>앱: <a href="./" target="_blank" rel="noopener">진로 버디 베타</a> · <a href="./patches.html" target="_blank" rel="noopener">패치 노트</a></p>
+  </section>
+
+  <footer>진로 버디 베타 v0.6.0-beta.1 · 안내 갱신 2026-12-26 · 학생 영구 무료 · 광고 없음<br>Claude는 Anthropic의 AI 서비스이며, 진로 버디는 Claude 위에서 동작하는 개인 프로젝트예요.</footer>
+</main>
+</body>
+</html>

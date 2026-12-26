@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진로 버디 패치 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f6fb;--surface:#fff;--ink:#18223d;--ink-2:#56607a;--line:#dfe4ee;--accent:#3b5bdb;--soft:#e6ebff;--good:#1f8a5b;--warn:#c2410c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#10141f;--surface:#181e2c;--ink:#e8ecf6;--ink-2:#a3acc2;--line:#2a3246;--accent:#8ea2ff;--soft:#232c4d;--good:#5fd39c;--warn:#ff9a62;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,sans-serif;line-height:1.6;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:32px 18px 60px}
+h1{font-family:Jua,sans-serif;font-weight:400;font-size:34px;margin:0}
+.lead{color:var(--ink-2);margin:6px 0 18px}
+.now{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:12px 16px;margin-bottom:22px}
+.rel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.rel header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rel h2{margin:0;font-size:19px}
+time{color:var(--ink-2);font-size:13px;margin-left:auto}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.pill.ok{background:#e3f6ec;color:var(--good)}.pill.wait{background:#fff1e8;color:var(--warn)}
+.title{font-weight:600;margin:8px 0}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+details{margin-top:4px;color:var(--ink-2);font-size:14px}summary{cursor:pointer;font-weight:600}
+details p{margin:4px 0}.k{font-weight:700;color:var(--ink)}
+.rel footer{margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+.how{font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+</style></head><body><main>
+<h1>진로 버디 패치 노트</h1>
+<p class="lead">사용자 신고와 테스트로 찾은 문제를 어떻게 고쳤는지 모두 공개해요. 신고 내용·계정·대화는 공개하지 않고 요약만 적어요.</p>
+<div class="now">현재 베타: <b>v0.6.0-beta.1</b> · 마지막 갱신 2026-12-26</div>
+
+<article class="rel" id="v0-6-0-beta-1">
+  <header><h2>v0.6.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-12-26</time></header>
+  <p class="title">누구나 여는 공개 체험판</p>
+  <ul><li><b>공개 체험판</b> Claude 초대 없이 누구나 여는 공개 주소를 열었어요. 데모 가족 둘러보기, 구글 폼 신청, 이 브라우저에 저장하며 체험하기(AI 대화 제외)를 할 수 있고, 사용 가이드와 패치 노트도 함께 볼 수 있어요.</li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과 · pages 통과(공개 체험판 시나리오) · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
+
+<article class="rel" id="v0-5-3-beta-1">
+  <header><h2>v0.5.3-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">버그 수정</span><time>2026-12-26</time></header>
+  <p class="title">테스터 신청을 공개 구글 폼으로</p>
+  <ul><li><b>테스터 신청</b> 로그인이나 초대 없이 누구나 구글 폼으로 1분 만에 베타 테스터를 신청할 수 있어요. 앱 첫 화면과 안내 페이지의 신청 버튼이 이 폼으로 연결돼요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 로그인 전이나 보기 권한으로는 앱에 신청서를 저장할 수 없어 복사해 보내야 했어요.</p><p><span class="k">해결</span> 공개 구글 폼을 만들고 신청 버튼을 연결했어요. 신청 정보는 운영자만 볼 수 있어요.</p></details></li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과(구글 폼 연결·폼 없을 때 복사 경로 모두 확인) · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
+
+<article class="rel" id="v0-5-2-beta-1">
+  <header><h2>v0.5.2-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">버그 수정</span><time>2026-12-26</time></header>
+  <p class="title">로그인 전에도 데모 둘러보기·테스터 신청</p>
+  <ul><li><b>첫 화면</b> 초대받지 않았거나 로그인하지 않은 분도 첫 화면에서 데모 가족을 둘러보고 베타 테스터를 신청할 수 있어요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 로그인하지 않으면 &#39;로그인이 필요해요&#39; 화면에서 더 진행할 수 없었어요.</p><p><span class="k">해결</span> 로그인 전용 첫 화면을 만들어 데모·신청·가입 안내를 바로 쓸 수 있게 했어요.</p></details></li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과(로그인 전 방문자 시나리오 추가) · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
+
+<article class="rel" id="v0-5-1-beta-1">
+  <header><h2>v0.5.1-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">버그 수정</span><time>2026-12-26</time></header>
+  <p class="title">관리자 화면을 앱 주인 전용으로</p>
+  <ul><li><b>권한</b> 테스터 신청과 문제 신고는 앱 운영자만 볼 수 있어요. 편집자로 초대받은 테스터도 다른 분의 신청·신고를 볼 수 없어요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 신청·신고 목록을 편집자 권한도 읽을 수 있게 되어 있었어요.</p><p><span class="k">해결</span> 저장 규칙을 앱 주인 전용으로 바꾸고, 관리자 화면도 주인 계정에서만 열리게 했어요.</p></details></li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과(편집자 접근 차단 확인) · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
+
+<article class="rel" id="v0-5-0-beta-1">
+  <header><h2>v0.5.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-12-26</time></header>
+  <p class="title">학부모 베타 준비: 데모 가족·테스터 신청·사용 가이드</p>
+  <ul><li><b>첫 화면</b> &#39;데모 가족으로 1분 둘러보기&#39;를 추가했어요. PIN 없이 샘플 자녀 2명으로 모든 화면을 구경하고, 아무것도 저장되지 않아요.</li><li><b>테스터 신청</b> 앱 안에서 베타 테스터를 신청할 수 있어요. 바로 접수되지 않는 경우 신청서를 복사해 보내도록 안내해요.</li><li><b>안내</b> 학부모용 사용 가이드(Claude 가입, 시작하기, 안전과 개인정보, 자주 묻는 질문)를 만들었어요.</li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과(데모·신청 시나리오 추가) · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
+
+<article class="rel" id="v0-4-1-beta-1">
+  <header><h2>v0.4.1-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">버그 수정</span><time>2026-11-29</time></header>
+  <p class="title">시작 화면에서 &#39;가족 정보 불러오는 중…&#39;이 끝나지 않던 문제 수정</p>
+  <ul><li><b>시작·저장</b> 이전 베타에서 저장한 가족 정보를 불러올 때 시작 화면이 멈추던 문제를 고쳤어요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> Claude 저장소가 돌려주는 데이터는 수정할 수 없는(동결된) 객체인데, 앱이 그 객체에 바로 값을 넣으려다 오류가 났어요. 오류가 시작 화면을 닫기 전에 나서 화면이 그대로 멈췄어요.</p><p><span class="k">해결</span> 불러온 데이터를 복사해서 쓰고, 시작 중 오류가 나면 멈추지 않고 오류 화면과 신고 버튼을 보여주게 했어요.</p></details></li><li><b>문제 신고</b> 신고 버튼이 잠깐 보였다 사라지던 문제를 고쳤어요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 오류 안내가 4초 뒤 사라지는 알림으로만 떴어요.</p><p><span class="k">해결</span> 시작 화면에 신고 버튼을 항상 두고, 오류 알림은 12초 동안 보여요. &#39;내가 보낸 신고&#39;에서 처리 상태도 볼 수 있어요.</p></details></li><li><b>권한</b> 관리자 화면은 앱 주인에게만 보여요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 편집자 권한이 있으면 관리자 버튼이 보였어요.</p><p><span class="k">해결</span> 관리자 기능을 앱 주인으로 한정했어요.</p></details></li></ul>
+  <footer>반영한 사용자 신고 1건 · 테스트: 전체 흐름 통과 · Claude 연결 통과(동결 데이터 재현 테스트 추가) · 안전 회귀 16/16</footer>
+</article>
+
+<article class="rel" id="v0-4-0-beta-1">
+  <header><h2>v0.4.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-11-29</time></header>
+  <p class="title">새로고침·새 브라우저에서 기록이 이어지지 않던 문제 수정, 백업·문제 신고 추가</p>
+  <ul><li><b>저장</b> 다른 브라우저에서 열어도 로그인한 계정의 최신 기록으로 이어져요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> Claude 연결이 느리면 앱이 조용히 &#39;이 브라우저에만 저장&#39;으로 바뀌었어요.</p><p><span class="k">해결</span> 클라우드 우선 저장, 연결 대기, 로딩 화면, 저장 상태 표시를 넣었어요.</p></details></li><li><b>백업</b> 매일 자동 백업과 백업 파일 내려받기·복원을 추가했어요.</li><li><b>문제 신고</b> 앱 안에서 문제를 신고할 수 있어요.</li></ul>
+  <footer>반영한 사용자 신고 1건 · 테스트: 전체 흐름 통과 · Claude 연결 통과 · 안전 회귀 16/16</footer>
+</article>
+
+<article class="rel" id="v0-3-0-beta-1">
+  <header><h2>v0.3.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-11-29</time></header>
+  <p class="title">가족 모드: 자녀 프로필·PIN·보호자 모드</p>
+  <ul><li><b>새 기능</b> 보호자 계정 하나에 자녀 프로필 여러 개, 4자리 PIN, 보호자 모드(요약·안전 신호·대화 가이드)를 추가했어요.</li></ul>
+  <footer>테스트: 전체 흐름 통과 · 안전 회귀 16/16</footer>
+</article>
+
+<article class="rel" id="v0-2-0-beta-1">
+  <header><h2>v0.2.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-11-29</time></header>
+  <p class="title">모험 탭: 버디 성장·직업 도감·탐험 스탬프</p>
+  <ul><li><b>새 기능</b> 버디 성장, 직업 도감과 퀴즈, 탐험 스탬프, 가방, 주간 퀘스트를 추가했어요.</li></ul>
+  <footer>테스트: 전체 흐름 통과 · 안전 회귀 13/13</footer>
+</article>
+<p class="how">문제가 있으면 앱의 '문제 신고'로 알려주세요. 매일 새벽(한국 시간) 신고를 모아 고치고, 테스트를 통과한 수정만 반영해요. 안전·개인정보와 관련된 변경은 사람이 검토한 뒤 반영해요.</p>
+</main></body></html>
