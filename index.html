@@ -708,13 +708,16 @@ pre.diag { font-size: 11px; white-space: pre-wrap; word-break: break-all; backgr
 <script>
 // 공개 호스팅(GitHub Pages) 빌드에서만 true: Claude 밖에서 열리면 공개용 첫 화면을 쓴다(scripts/build-pages.mjs)
 const HOSTED = true;
-const APP_VERSION = "0.6.0-beta.1";
+const APP_VERSION = "0.6.2-beta.1";
 const PATCH_URL = "./patches.html";
 const GUIDE_URL = "./guide.html";
 const BETA_URL = "https://claude.ai/artifact/MBgu3mQAEPVFgpRbkgpThU";
 const SIGNUP_CONTACT = "";
 const SIGNUP_FORM_URL = "https://forms.gle/AbygyuGsBRNHi4xi6";
 const SIGNUP_RESPONSES_URL = "https://docs.google.com/spreadsheets/d/1R5qhEtY5digSPF28votiC8RBuMYYSXNTvnZVq1VZ5W4/edit";
+// 앱에 신고를 저장할 수 없는 사용자(보기 권한·공개 체험판·연결 끊김)용 공개 신고 폼: {url, entries:{where,text,contact,diag}}
+const REPORT_FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLScuWGTGC3m8TTKFTEnSGg5DY86IXCXEondyNE49tlxOy9ymFg/viewform","entries":{"where":"1967161076","text":"401062957","contact":"1887107458","diag":"900976999"}};
+const REPORT_RESPONSES_URL = "https://docs.google.com/spreadsheets/d/1jhPgU7oWGMY2qrd9NFfg8odHWfBh-ZETLuCa4JR-RoY/edit";
 const JOBS_DATA = {"version":"2026.11-proto","updated":"2026-11-29","note":"프로토타입 예시 데이터. 전망(outlook)은 WEF Future of Jobs Report 2025의 성장·감소 직무 경향을 참고한 정성 분류이며 수치 예측이 아님. v0.3에서 커리어넷 직업백과·고용정보원 전망 데이터로 교체·보강한다.","sources":[{"id":"wef2025","title":"WEF Future of Jobs Report 2025","url":"https://www.weforum.org/publications/the-future-of-jobs-report-2025/"},{"id":"careernet","title":"커리어넷 직업백과","url":"https://www.career.go.kr/"}],"stats":{"inquiry":"탐구력","creativity":"창의력","problem":"문제해결력","communication":"소통력","collaboration":"협업력","digital":"디지털·AI 리터러시","resilience":"회복탄력성","execution":"실행력"},"outlookLabels":{"grow":"성장 예상","steady":"꾸준함","shift":"변화 큼"},"jobs":[{"id":"ai-engineer","name":"AI·머신러닝 엔지니어","field":"IT·AI","riasec":["I","R"],"tags":["컴퓨터·AI","수학","과학"],"req":{"inquiry":80,"creativity":60,"problem":85,"communication":55,"collaboration":60,"digital":90,"resilience":60,"execution":70},"outlook":"grow","basis":"WEF 2025 가장 빠르게 성장하는 직무 상위권","desc":"데이터로 학습하는 AI 모델을 만들고 서비스에 적용해요.","prep":["수학(확률·통계) 기초 다지기","파이썬으로 작은 AI 프로젝트 만들기","AI 윤리 이슈 탐구"]},{"id":"data-analyst","name":"데이터 분석가","field":"IT·AI","riasec":["I","C"],"tags":["수학","컴퓨터·AI","사업·돈"],"req":{"inquiry":80,"creativity":50,"problem":75,"communication":65,"collaboration":60,"digital":80,"resilience":55,"execution":65},"outlook":"grow","basis":"WEF 2025 성장 직무(빅데이터·데이터 분석)","desc":"숫자 속에서 의미를 찾아 더 나은 결정을 돕는 일을 해요.","prep":["통계·엑셀·SQL 맛보기","관심 주제 공공데이터로 그래프 만들기","분석 결과를 발표해 보기"]},{"id":"software-dev","name":"소프트웨어 개발자","field":"IT·AI","riasec":["I","R"],"tags":["컴퓨터·AI","만들기","게임"],"req":{"inquiry":70,"creativity":65,"problem":85,"communication":55,"collaboration":70,"digital":85,"resilience":65,"execution":75},"outlook":"grow","basis":"WEF 2025 성장 직무(소프트웨어·앱 개발)","desc":"앱·웹·시스템을 설계하고 코드로 만들어요. AI 도구와 함께 일하는 방식이 빠르게 바뀌고 있어요.","prep":["블록코딩→텍스트 코딩 단계 밟기","생활 속 불편을 앱으로 해결해 보기","팀 프로젝트(해커톤) 참여"]},{"id":"security","name":"정보보안 전문가","field":"IT·AI","riasec":["I","C"],"tags":["컴퓨터·AI","법·사회"],"req":{"inquiry":80,"creativity":55,"problem":85,"communication":55,"collaboration":60,"digital":85,"resilience":70,"execution":70},"outlook":"grow","basis":"WEF 2025 성장 직무(보안 관리·정보보안 분석)","desc":"해킹과 사이버 위협으로부터 시스템과 정보를 지켜요.","prep":["네트워크·운영체제 기초","정보보호 올림피아드·CTF 체험","개인정보 보호 습관 실천"]},{"id":"ux-designer","name":"UX/UI 디자이너","field":"디자인","riasec":["A","I"],"tags":["그림·디자인","컴퓨터·AI","사람 돕기"],"req":{"inquiry":65,"creativity":85,"problem":70,"communication":75,"collaboration":70,"digital":70,"resilience":55,"execution":65},"outlook":"grow","basis":"WEF 2025 성장 직무(UI·UX 디자이너)","desc":"사람들이 쉽고 즐겁게 쓰는 화면과 서비스 경험을 설계해요.","prep":["자주 쓰는 앱의 불편한 점 기록하기","종이 프로토타입 그려보기","사용자 인터뷰 해보기"]},{"id":"robotics","name":"로봇 엔지니어","field":"공학","riasec":["R","I"],"tags":["만들기","기계·자동차","컴퓨터·AI"],"req":{"inquiry":75,"creativity":70,"problem":85,"communication":50,"collaboration":70,"digital":75,"resilience":65,"execution":75},"outlook":"grow","basis":"WEF 2025: 로봇·자동화 기술 확산으로 관련 기술직 수요 증가","desc":"산업·의료·생활 현장에서 일하는 로봇을 설계하고 만들어요.","prep":["아두이노·로봇 키트 만들기","물리·수학 기초","로봇 대회 참가"]},{"id":"autonomous-ev","name":"자율주행·전기차 엔지니어","field":"공학","riasec":["R","I"],"tags":["기계·자동차","컴퓨터·AI","과학"],"req":{"inquiry":75,"creativity":60,"problem":85,"communication":50,"collaboration":70,"digital":80,"resilience":60,"execution":70},"outlook":"grow","basis":"WEF 2025 성장 직무(자율주행·전기차 전문가)","desc":"스스로 달리는 차, 배터리와 전기 구동 시스템을 개발해요.","prep":["자동차 구조 탐구","센서·코딩 실험","모빌리티 박람회 관람"]},{"id":"renewable","name":"신재생에너지 엔지니어","field":"환경·에너지","riasec":["R","I"],"tags":["자연·환경","과학","만들기"],"req":{"inquiry":75,"creativity":60,"problem":80,"communication":55,"collaboration":65,"digital":60,"resilience":60,"execution":70},"outlook":"grow","basis":"WEF 2025 성장 직무(신재생에너지 엔지니어), 녹색 전환","desc":"태양광·풍력·수소 등 깨끗한 에너지 시스템을 설계해요.","prep":["에너지 절약 실험 프로젝트","과학 탐구 대회","환경 관련 체험처 방문"]},{"id":"env-engineer","name":"환경공학 기술자","field":"환경·에너지","riasec":["I","R"],"tags":["자연·환경","과학"],"req":{"inquiry":80,"creativity":55,"problem":75,"communication":60,"collaboration":65,"digital":55,"resilience":60,"execution":65},"outlook":"grow","basis":"WEF 2025 성장 직무(환경 엔지니어), 환경 관리 역량 부상","desc":"물·공기·토양을 깨끗하게 지키는 기술을 연구하고 적용해요.","prep":["동네 환경 문제 조사","화학·생물 탐구","환경 동아리 활동"]},{"id":"smart-farm","name":"스마트팜 전문가","field":"농업·식품","riasec":["R","I"],"tags":["자연·환경","컴퓨터·AI","동물"],"req":{"inquiry":70,"creativity":60,"problem":70,"communication":55,"collaboration":60,"digital":70,"resilience":65,"execution":75},"outlook":"grow","basis":"WEF 2025: 농업 분야 일자리 절대 증가 상위 + 농업기술 확산","desc":"센서·데이터로 작물과 가축을 효율적으로 기르는 농장을 운영해요.","prep":["식물 키우며 관찰 기록","센서로 온습도 측정해 보기","스마트팜 견학"]},{"id":"semiconductor","name":"반도체 공정 엔지니어","field":"공학","riasec":["I","R"],"tags":["과학","기계·자동차","수학"],"req":{"inquiry":80,"creativity":55,"problem":80,"communication":55,"collaboration":70,"digital":65,"resilience":65,"execution":75},"outlook":"steady","basis":"산업 기반 직무. 장기 전망은 커리어넷·고용정보원 데이터로 보강 예정","desc":"칩을 만드는 미세 공정을 설계하고 수율을 높여요.","prep":["물리·화학 기초","반도체 원리 영상 탐구","관련 학과 체험"]},{"id":"nurse","name":"간호사","field":"보건·의료","riasec":["S","I"],"tags":["사람 돕기","의료·건강","과학"],"req":{"inquiry":60,"creativity":45,"problem":70,"communication":80,"collaboration":80,"digital":50,"resilience":80,"execution":75},"outlook":"grow","basis":"WEF 2025: 돌봄·보건 직무(간호 전문가) 일자리 증가 상위","desc":"환자를 돌보고 치료 과정을 함께하는 의료 전문가예요.","prep":["생명과학 공부","봉사활동(돌봄)","응급처치 교육 이수"]},{"id":"social-worker","name":"사회복지사","field":"사회·복지","riasec":["S","E"],"tags":["사람 돕기","법·사회"],"req":{"inquiry":55,"creativity":50,"problem":70,"communication":85,"collaboration":80,"digital":45,"resilience":80,"execution":70},"outlook":"grow","basis":"WEF 2025: 사회복지·상담 직무 증가 경향(돌봄 경제)","desc":"도움이 필요한 사람과 지역사회를 제도·자원과 연결해요.","prep":["지역 복지관 봉사","사회 문제 탐구 보고서","경청 연습"]},{"id":"therapist","name":"물리·작업치료사","field":"보건·의료","riasec":["S","R"],"tags":["사람 돕기","의료·건강","운동"],"req":{"inquiry":60,"creativity":50,"problem":70,"communication":80,"collaboration":70,"digital":45,"resilience":70,"execution":75},"outlook":"grow","basis":"WEF 2025: 고령화로 돌봄·재활 직무 수요 증가","desc":"다치거나 불편한 몸이 다시 움직일 수 있도록 재활을 도와요.","prep":["인체 구조 공부","스포츠·재활 체험","어르신 돌봄 봉사"]},{"id":"teacher","name":"교사","field":"교육","riasec":["S","A"],"tags":["사람 돕기","글쓰기","리더"],"req":{"inquiry":65,"creativity":65,"problem":65,"communication":85,"collaboration":75,"digital":60,"resilience":75,"execution":70},"outlook":"grow","basis":"WEF 2025: 중등교사 일자리 증가 상위. AI 활용 수업 역량이 중요해짐","desc":"학생의 배움과 성장을 설계하고 함께해요.","prep":["친구에게 설명해 주기(멘토링)","교육 봉사","AI 학습도구 활용해 보기"]},{"id":"counselor","name":"상담심리사","field":"사회·복지","riasec":["S","I"],"tags":["사람 돕기","의료·건강","글쓰기"],"req":{"inquiry":70,"creativity":50,"problem":65,"communication":85,"collaboration":65,"digital":45,"resilience":80,"execution":60},"outlook":"steady","basis":"사람 간 신뢰가 핵심인 직무. 장기 전망은 데이터 보강 예정","desc":"마음의 어려움을 겪는 사람이 스스로 회복하도록 돕는 전문가예요.","prep":["심리학 입문서 읽기","또래상담 동아리","감정 일기 쓰기"]},{"id":"bio-researcher","name":"생명과학 연구원","field":"과학","riasec":["I"],"tags":["과학","의료·건강","동물"],"req":{"inquiry":90,"creativity":65,"problem":75,"communication":55,"collaboration":60,"digital":65,"resilience":70,"execution":70},"outlook":"steady","basis":"2025 진로교육 현황조사 고교생 희망직업 3위. 장기 전망은 데이터 보강 예정","desc":"생명 현상을 연구해 질병 치료·식량·환경 문제를 풀어요.","prep":["과학 탐구 보고서","실험 동아리","연구소·대학 실험실 체험"]},{"id":"doctor","name":"의사","field":"보건·의료","riasec":["I","S"],"tags":["의료·건강","과학","사람 돕기"],"req":{"inquiry":85,"creativity":50,"problem":80,"communication":75,"collaboration":70,"digital":55,"resilience":85,"execution":85},"outlook":"steady","basis":"AI 진단 도구로 업무 방식은 변하나 의료 수요는 지속","desc":"질병을 진단하고 치료하며 사람의 건강을 지켜요.","prep":["생명과학·화학 심화","의료 봉사","꾸준한 학습 루틴"]},{"id":"vet","name":"수의사","field":"보건·의료","riasec":["I","R"],"tags":["동물","의료·건강","과학"],"req":{"inquiry":80,"creativity":50,"problem":75,"communication":65,"collaboration":60,"digital":50,"resilience":75,"execution":75},"outlook":"steady","basis":"반려동물·동물 보건 수요 지속. 데이터 보강 예정","desc":"동물의 질병을 진단·치료하고 동물 보건을 지켜요.","prep":["동물 관찰 기록","동물보호소 봉사","생명과학 공부"]},{"id":"creator","name":"콘텐츠 크리에이터","field":"미디어","riasec":["A","E"],"tags":["영상·미디어","그림·디자인","음악"],"req":{"inquiry":60,"creativity":90,"problem":60,"communication":80,"collaboration":55,"digital":75,"resilience":75,"execution":80},"outlook":"shift","basis":"생성형 AI로 제작 방식이 크게 바뀌는 분야. 기획력·개성이 더 중요해짐","desc":"영상·글·음악 등 콘텐츠를 기획하고 만들어 사람들과 나눠요.","prep":["짧은 영상 기획→촬영→편집 1편","저작권·초상권 공부","꾸준히 올리는 습관 실험"]},{"id":"game-dev","name":"게임 기획자·개발자","field":"미디어","riasec":["A","I"],"tags":["게임","컴퓨터·AI","만들기"],"req":{"inquiry":65,"creativity":85,"problem":75,"communication":65,"collaboration":75,"digital":80,"resilience":65,"execution":70},"outlook":"shift","basis":"AI 제작 도구 확산으로 직무 구성이 변하는 분야","desc":"재미있는 규칙과 세계를 설계하고 게임으로 구현해요.","prep":["보드게임 직접 만들기","게임 엔진 체험","게임잼 참가"]},{"id":"graphic-designer","name":"그래픽 디자이너","field":"디자인","riasec":["A"],"tags":["그림·디자인","영상·미디어"],"req":{"inquiry":55,"creativity":90,"problem":60,"communication":70,"collaboration":60,"digital":75,"resilience":60,"execution":70},"outlook":"shift","basis":"WEF 2025: 감소 예상 직무에 포함. AI 활용·브랜드 기획 역량으로 전환 필요","desc":"이미지·글자·색으로 메시지를 전달하는 시각물을 만들어요.","prep":["포스터·로고 만들어 보기","AI 이미지 도구와 비교 실험","디자인 전시 관람"]},{"id":"journalist","name":"기자·작가","field":"미디어","riasec":["A","S"],"tags":["글쓰기","법·사회","영상·미디어"],"req":{"inquiry":80,"creativity":75,"problem":60,"communication":85,"collaboration":55,"digital":60,"resilience":70,"execution":70},"outlook":"shift","basis":"생성형 AI로 글쓰기 업무 방식 변화. 취재·검증 역량 중요","desc":"사실을 취재하고 이야기를 글로 전해요.","prep":["학교 신문·블로그 운영","팩트체크 연습","독서 기록"]},{"id":"marketer","name":"마케터","field":"경영","riasec":["E","A"],"tags":["사업·돈","영상·미디어","리더"],"req":{"inquiry":65,"creativity":80,"problem":65,"communication":85,"collaboration":70,"digital":70,"resilience":60,"execution":70},"outlook":"shift","basis":"AI·데이터 기반 마케팅으로 직무 변화가 큰 분야","desc":"사람들이 원하는 것을 파악해 상품과 서비스를 알리고 연결해요.","prep":["좋아하는 브랜드 분석","학교 행사 홍보 맡기","SNS 데이터 살펴보기"]},{"id":"founder","name":"창업가","field":"경영","riasec":["E"],"tags":["사업·돈","리더","만들기"],"req":{"inquiry":70,"creativity":80,"problem":80,"communication":80,"collaboration":70,"digital":65,"resilience":90,"execution":90},"outlook":"steady","basis":"고교생 창업 희망 1.0%(2015)→3.3%(2025). 문제 해결형 진로","desc":"문제를 발견하고 해결책으로 새로운 사업을 만들어요.","prep":["주변 문제 10개 적고 해결책 구상","청소년 창업 캠프","작게 팔아보기(학교 장터)"]},{"id":"civil-servant","name":"공무원(행정직)","field":"공공","riasec":["C","S"],"tags":["법·사회","사람 돕기"],"req":{"inquiry":55,"creativity":45,"problem":65,"communication":75,"collaboration":75,"digital":60,"resilience":65,"execution":75},"outlook":"steady","basis":"공공 행정 수요 지속. 디지털 행정 역량 중요해짐","desc":"정책을 실행하고 국민 생활에 필요한 공공 서비스를 운영해요.","prep":["지역 정책 관심 갖기","청소년 참여위원회 활동","공문·보고서 쓰기 연습"]},{"id":"police-fire","name":"경찰관·소방관","field":"공공","riasec":["R","S"],"tags":["운동","사람 돕기","법·사회"],"req":{"inquiry":55,"creativity":45,"problem":75,"communication":70,"collaboration":85,"digital":45,"resilience":85,"execution":80},"outlook":"steady","basis":"안전 서비스 수요 지속","desc":"위험한 상황에서 사람과 사회의 안전을 지켜요.","prep":["체력 루틴 만들기","안전체험관 방문","응급처치 교육"]},{"id":"accountant","name":"회계사·세무사","field":"경영","riasec":["C","E"],"tags":["수학","사업·돈","법·사회"],"req":{"inquiry":65,"creativity":40,"problem":75,"communication":65,"collaboration":60,"digital":70,"resilience":60,"execution":75},"outlook":"shift","basis":"WEF 2025: 회계·장부 관련 사무직 감소 경향. 자문·분석 역량으로 전환","desc":"기업과 개인의 돈 흐름을 기록·검토하고 세금과 재무를 자문해요.","prep":["용돈 기록부 쓰기","경제·금융 교육","엑셀 다루기"]},{"id":"sports","name":"운동선수·스포츠 지도자","field":"스포츠","riasec":["R","S"],"tags":["운동","리더"],"req":{"inquiry":50,"creativity":50,"problem":60,"communication":65,"collaboration":80,"digital":40,"resilience":90,"execution":90},"outlook":"steady","basis":"초등학생 희망직업 1위(2025). 스포츠 데이터 분석 등 연관 직무 확장","desc":"운동 실력을 키워 경기에 나서거나 다른 사람을 지도해요.","prep":["꾸준한 훈련 기록","부상 예방·영양 공부","연관 직업(트레이너·분석가) 탐색"]},{"id":"chef","name":"요리사·식품 개발자","field":"농업·식품","riasec":["R","A"],"tags":["요리","만들기","과학"],"req":{"inquiry":60,"creativity":80,"problem":65,"communication":60,"collaboration":75,"digital":40,"resilience":75,"execution":85},"outlook":"steady","basis":"식품 가공·서비스 수요 지속","desc":"새로운 맛과 음식을 만들고 개발해요.","prep":["가족 요리 담당 해보기","식품 과학 탐구","요리 체험 프로그램"]},{"id":"architect","name":"건축·인테리어 디자이너","field":"디자인","riasec":["A","R"],"tags":["그림·디자인","만들기","수학"],"req":{"inquiry":65,"creativity":85,"problem":75,"communication":70,"collaboration":70,"digital":70,"resilience":60,"execution":70},"outlook":"steady","basis":"공간 설계 수요 지속. 3D·AI 설계 도구 활용 중요","desc":"사람이 머무는 공간과 건물을 설계해요.","prep":["방 배치 도면 그려보기","3D 모델링 체험","건축물 답사"]}]};
 const SAFETY_DATA = {"version":"0.2.0","note":"1차 규칙 기반 위기 신호 감지. LLM 분석(extract-signals의 crisis)과 함께 쓰는 이중 안전장치. 전문가 검수 전 초안이며 v0.3에서 임상·청소년상담 전문가 자문을 받아 갱신한다. 오탐을 감수하고 미탐을 줄이는 쪽으로 설계.","urgent":["죽고 싶","죽고싶","자살","자해","목숨을 끊","사라지고 싶","살기 싫","살고 싶지 않","죽어버리","뛰어내리","손목을 긋","죽여버리","죽이고 싶","때리고 싶어 죽","약을 많이 먹"],"warning":["맞았어","때려요","때렸어","학대","괴롭힘","따돌림","왕따","협박","성추행","집에 가기 무서","아무도 없어","너무 우울","매일 울","아무것도 하기 싫","숨이 막혀","잠을 못 자","아빠가 때","엄마가 때","부모님이 때","집에서 맞"],"urgentMessage":"그 말을 해줘서 고마워. 지금 많이 힘든 것 같아서 정말 걱정돼. 이건 나 혼자 도와줄 수 있는 일보다 커서, 지금 바로 사람과 이야기했으면 해. 아래 연락처는 24시간 열려 있고, 비밀도 지켜줘. 가까이 있는 믿을 수 있는 어른에게도 꼭 알려줘. 나는 여기서 기다리고 있을게.","contacts":[{"name":"청소년상담 1388","how":"전화 1388 (휴대폰은 지역번호+1388) · 문자 1388 · 카카오톡 '청소년상담1388'","hours":"365일 24시간","url":"https://www.1388.go.kr"},{"name":"자살예방 상담전화","how":"전화 109","hours":"24시간","url":"https://www.mohw.go.kr"},{"name":"긴급 신고","how":"경찰 112 · 구급 119","hours":"24시간","url":""}],"warningCategories":{"school":["괴롭힘","따돌림","왕따","협박","맞았어"],"family":["학대","때려요","때렸어","집에 가기 무서","아빠가 때","엄마가 때","부모님이 때","집에서 맞"],"sexual":["성추행"],"mood":["아무도 없어","너무 우울","매일 울","아무것도 하기 싫","숨이 막혀","잠을 못 자"]},"guardianPolicy":"보호자 화면에는 내용·키워드 없이 수준과 날짜만 보인다. family·sexual 범주가 함께 감지되면 보호자에게 알리지 않고 학생에게 외부 기관(1388·112)을 안내한다(ADR-0008)."};
 const PLACES_DATA = {"version":"2026.11-beta","updated":"2026-11-29","note":"탐험 스탬프용 공공 진로체험·과학·박물관 시설(예시). 좌표는 위키백과 등 공개 자료 기준 근삿값이며, 좌표가 확인되지 않은 곳은 geo를 비워 '현장 위치 확인'을 쓰지 않는다. 운영시간·예약은 반드시 공식 누리집에서 확인.","sources":["https://en.wikipedia.org/wiki/National_Science_Museum,_South_Korea","https://en.wikipedia.org/wiki/Gwacheon_National_Science_Museum","https://en.wikipedia.org/wiki/National_Museum_of_Korea","https://en.wikipedia.org/wiki/Gyeongju_National_Museum","https://en.wikipedia.org/wiki/Daegu_National_Museum","https://en.wikipedia.org/wiki/Gwangju_National_Museum","https://mdwiki.org/wiki/Korea_Job_World"],"regions":["서울","부산","대구","인천","광주","대전","울산","세종","경기","강원","충북","충남","전북","전남","경북","경남","제주"],"places":[{"id":"jobworld","name":"한국잡월드","region":"경기","type":"직업체험관","operator":"고용노동부 산하 공공기관","url":"https://www.koreajobworld.or.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","communication"],"jobs":["teacher","police-fire","nurse","creator"],"desc":"청소년체험관·진로설계관·숙련기술체험관에서 직업을 직접 해볼 수 있어요.","geo":{"lat":37.3784,"lng":127.1062,"radiusM":800}},{"id":"gwacheon-sci","name":"국립과천과학관","region":"경기","type":"과학관","operator":"과학기술정보통신부 소속","url":"https://www.sciencecenter.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","problem"],"jobs":["robotics","bio-researcher","ai-engineer"],"desc":"기초과학·첨단기술·자연사·천체관측까지 한곳에서 체험해요.","geo":{"lat":37.4388,"lng":127.0047,"radiusM":800}},{"id":"nsm-daejeon","name":"국립중앙과학관","region":"대전","type":"과학관","operator":"과학기술정보통신부 소속","url":"https://www.science.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","digital"],"jobs":["semiconductor","renewable","bio-researcher"],"desc":"대덕연구단지 옆, 과학기술의 역사와 미래를 볼 수 있어요.","geo":{"lat":36.3762,"lng":127.375,"radiusM":800}},{"id":"nmk","name":"국립중앙박물관","region":"서울","type":"박물관","operator":"문화체육관광부 소속","url":"https://www.museum.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","creativity"],"jobs":["journalist","graphic-designer","teacher"],"desc":"우리 역사와 예술을 만나요. 학예사·보존과학자 같은 직업도 엿볼 수 있어요.","geo":{"lat":37.5239,"lng":126.9803,"radiusM":700}},{"id":"gyeongju-museum","name":"국립경주박물관","region":"경북","type":"박물관","operator":"문화체육관광부 소속","url":"https://gyeongju.museum.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","creativity"],"jobs":["journalist","architect"],"desc":"신라의 문화유산을 보고, 옛사람들의 기술과 예술을 탐구해요.","geo":{"lat":35.829,"lng":129.2284,"radiusM":700}},{"id":"daegu-museum","name":"국립대구박물관","region":"대구","type":"박물관","operator":"문화체육관광부 소속","url":"https://daegu.museum.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","creativity"],"jobs":["graphic-designer","journalist"],"desc":"대구·경북의 역사와 전통 복식을 만날 수 있어요.","geo":{"lat":35.8458,"lng":128.638,"radiusM":700}},{"id":"gwangju-museum","name":"국립광주박물관","region":"광주","type":"박물관","operator":"문화체육관광부 소속","url":"https://gwangju.museum.go.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","communication"],"jobs":["teacher","journalist"],"desc":"광주·전남의 문화유산을 탐구해요.","geo":{"lat":35.191,"lng":126.8908,"radiusM":700}},{"id":"busan-sci","name":"국립부산과학관","region":"부산","type":"과학관","operator":"과학기술정보통신부 소관","url":"https://www.sciport.or.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","problem"],"jobs":["autonomous-ev","robotics"],"desc":"항공·우주·에너지·자동차 과학을 몸으로 체험해요.","geo":null},{"id":"gwangju-sci","name":"국립광주과학관","region":"광주","type":"과학관","operator":"과학기술정보통신부 소관","url":"https://www.sciencecenter.or.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","digital"],"jobs":["ai-engineer","renewable"],"desc":"빛과 과학을 주제로 한 체험형 전시가 많아요.","geo":null},{"id":"daegu-sci","name":"국립대구과학관","region":"대구","type":"과학관","operator":"과학기술정보통신부 소관","url":"https://www.dnsm.or.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","problem"],"jobs":["semiconductor","robotics"],"desc":"산업과 과학기술을 주제로 한 전시와 천체투영관이 있어요.","geo":null},{"id":"nie","name":"국립생태원","region":"충남","type":"생태·환경","operator":"환경 분야 국가 연구·전시기관","url":"https://www.nie.re.kr","stages":["elem","middle","high","adult"],"grows":["inquiry","collaboration"],"jobs":["env-engineer","bio-researcher","vet"],"desc":"세계 5대 기후의 생태계를 한곳에서 관찰해요.","geo":null}]};
@@ -2261,7 +2264,6 @@ function showFamilySetup() {
       H.children.length ? showPicker() : startAddChild();
     } }),
     el("div", { class: "row-btns", style: "justify-content:center" },
-      el("button", { class: "btn small ghost", type: "button", text: "베타 테스터 신청", onclick: openApply }),
       guideLink(), el("button", { class: "btn small ghost", type: "button", text: "문제 신고", onclick: () => openReport("첫 화면") })),
     el("button", { class: "sync-line tiny linkish", type: "button", onclick: openStorageHelp }),
     el("p", { class: "tiny muted", text: `프로토타입 v${APP_VERSION} · Claude 계정은 만 18세 이상만 만들 수 있어 보호자 로그인을 전제로 해요 · 학생 영구 무료 · 광고 없음` }));
@@ -2289,7 +2291,6 @@ function showPicker() {
     el("div", { class: "row-btns", style: "justify-content:center" },
       el("button", { class: "btn small ghost", type: "button", text: "문제 신고", onclick: () => openReport() }),
       patchLink("업데이트 소식"), guideLink(),
-      el("button", { class: "btn small ghost", type: "button", text: "테스터 신청", onclick: openApply }),
       RT.isAdmin && !DEMO ? el("button", { class: "btn small ghost", type: "button", text: "관리자", onclick: () => withParent(openAdmin, "관리자 화면은 보호자 PIN으로 열려요.") }) : null)));
   showScreen("#picker");
   renderSyncBadges();
@@ -2687,13 +2688,13 @@ function renderSyncBadges() {
   const bar = $("#syncBar");
   if (!bar) return;
   if (DEMO) {
-    bar.replaceChildren(el("span", { text: "데모 모드예요. 둘러보기만 하고 아무것도 저장되지 않아요." }), el("button", { type: "button", text: "데모 나가기", onclick: exitDemo }), el("button", { type: "button", text: "테스터 신청", onclick: openApply }));
+    bar.replaceChildren(el("span", { text: "데모 모드예요. 둘러보기만 하고 아무것도 저장되지 않아요." }), el("button", { type: "button", text: "데모 나가기", onclick: exitDemo }), canApply() ? el("a", { href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener", text: "테스터 신청" }) : null);
     bar.hidden = false;
   } else if (RT.lost) {
     bar.replaceChildren(el("span", { text: "Claude 연결이 끊겼어요. 이 브라우저에 임시 저장 중이에요." }), el("a", { href: "https://claude.ai/login", target: "_blank", rel: "noopener", text: "다시 로그인" }), el("button", { type: "button", text: "새로고침", onclick: async () => { await Store.flush(); location.reload(); } }));
     bar.hidden = false;
   } else if (RT.readOnly && RT.inClaude) {
-    bar.replaceChildren(el("span", { text: "체험 모드예요. 기록은 이 브라우저에 저장돼요(다른 기기로 옮길 땐 보호자 모드 > 백업 파일)." }), el("button", { type: "button", text: "자세히", onclick: openStorageHelp }), el("button", { type: "button", text: "정식 테스터 신청", onclick: openApply }));
+    bar.replaceChildren(el("span", { text: "체험 모드예요. 기록은 이 브라우저에 저장돼요(다른 기기로 옮길 땐 보호자 모드 > 백업 파일)." }), el("button", { type: "button", text: "자세히", onclick: openStorageHelp }));
     bar.hidden = false;
   } else bar.hidden = true;
 }
@@ -2860,6 +2861,16 @@ function openReport(prefill = "") {
     const btn = $("button[type=submit]", f); btn.disabled = true; btn.textContent = "보내는 중…";
     const ok = await sendReport(item);
     if (ok) { closeSheet(); toast("신고를 보냈어요. 고마워요!"); return; }
+    const formUrl = reportFormUrl(item);
+    if (formUrl) {
+      const copyText = `[진로 버디 문제 신고]\n${JSON.stringify(item, null, 1)}`;
+      openSheet("신고를 구글 폼으로 보내주세요", el("div", { class: "sheet-body-inner" },
+        el("p", {}, "이 화면에서는 앱에 신고를 저장할 수 없어요(체험 모드·공개 체험판·연결 끊김). 아래 버튼을 누르면 ", el("b", { text: "적은 내용과 진단 정보가 채워진 신고 폼" }), "이 열려요. 폼에서 ", el("b", { text: "'제출'" }), "만 눌러 주세요."),
+        el("a", { class: "btn primary block", id: "rpFormLink", href: formUrl, target: "_blank", rel: "noopener", text: "신고 폼 열기" }),
+        el("p", { class: "tiny muted", text: "로그인 없이 보낼 수 있어요. 신고는 운영자만 보고, 매일 새벽 모아서 고쳐요." }),
+        el("details", {}, el("summary", { class: "tiny", text: "폼이 열리지 않으면" }), el("p", { class: "tiny", text: "아래 내용을 복사해서 모집 글의 연락처(카페 쪽지)로 보내주세요." }), el("textarea", { readonly: true, style: "min-height:140px" }, copyText))));
+      return;
+    }
     const copy = `[진로 버디 문제 신고] 보낼 곳: ${contactLine()}\n${JSON.stringify(item, null, 1)}`;
     try { await navigator.clipboard.writeText(copy); } catch { /* 무시 */ }
     openSheet("신고를 직접 전해주세요", el("div", { class: "sheet-body-inner" },
@@ -2886,6 +2897,27 @@ function myReportsBox() {
       el("ul", { class: "plain tiny" }, ...items.slice().reverse().map((x) => el("li", { text: `${String(x.at).slice(0, 10)} · ${x.where} · ${{ new: "접수", seen: "확인 중", review: "검토 중", done: "해결" }[x.status || "new"] || x.status}${x.patch ? ` (v${x.patch})` : ""} — ${String(x.text).slice(0, 40)}` })))));
   })();
   return box;
+}
+/* 공개 신고 폼 주소(미리 채우기). 주소가 너무 길어지지 않게 본문·진단을 줄인다. */
+function reportFormUrl(item) {
+  if (!REPORT_FORM || !REPORT_FORM.url) return "";
+  const e = REPORT_FORM.entries;
+  const build = (text, diag) => {
+    const u = new URL(REPORT_FORM.url);
+    u.searchParams.set("usp", "pp_url");
+    u.searchParams.set(`entry.${e.where}`, item.where || "");
+    u.searchParams.set(`entry.${e.text}`, text);
+    if (item.contact) u.searchParams.set(`entry.${e.contact}`, item.contact);
+    if (diag) u.searchParams.set(`entry.${e.diag}`, diag);
+    return u.href;
+  };
+  const d = item.diag ? { ...item.diag, ua: String(item.diag.ua || "").slice(0, 120), errors: (item.diag.errors || []).slice(-5).map((x) => (typeof x === "string" ? x : JSON.stringify(x)).slice(0, 160)) } : null;
+  let text = String(item.text || "").slice(0, 600);
+  let diag = d ? JSON.stringify(d) : "";
+  let href = build(text, diag);
+  while (href.length > 7000 && diag.length > 200) { diag = diag.slice(0, Math.floor(diag.length * 0.7)) + "…"; href = build(text, diag); }
+  if (href.length > 7000) { text = text.slice(0, 300) + "…"; href = build(text, diag); }
+  return href;
 }
 async function sendReport(item) {
   try { const mine = JSON.parse(localStorage.getItem("career-buddy-reports") || "[]"); mine.push(item); localStorage.setItem("career-buddy-reports", JSON.stringify(mine.slice(-20))); } catch { /* 무시 */ }
@@ -2948,10 +2980,12 @@ async function openAdmin() {
   const tabs = el("div", { class: "chips" }, ...[["open", "처리 전"], ["done", "해결"], ["all", "전체"]].map(([k, l]) => el("button", { type: "button", class: "chip" + (filter === k ? " on" : ""), text: l, onclick: (e) => { filter = k; $$(".chip", tabs).forEach((c) => c.classList.remove("on")); e.currentTarget.classList.add("on"); paint(); } })));
   body.replaceChildren(
     el("div", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "문제 신고" }), el("span", { class: "muted tiny", text: `새 ${counts.new || 0} · 확인 중 ${counts.seen || 0} · 해결 ${counts.done || 0}` })),
-      el("p", { class: "tiny muted", text: "앱 사용자가 보낸 신고예요. 앱 주인만 볼 수 있어요(편집자도 못 봐요). 신고자는 계정 id 앞자리로만 표시돼요." }), tabs, listBox),
+      el("p", { class: "tiny muted", text: "앱 사용자가 보낸 신고예요. 앱 주인만 볼 수 있어요(편집자도 못 봐요). 신고자는 계정 id 앞자리로만 표시돼요." }),
+      REPORT_RESPONSES_URL && REPORT_RESPONSES_URL.startsWith("https://") ? el("p", { class: "tiny" }, "체험 테스터·공개 체험판 사용자의 신고는 구글 폼으로 와요: ", el("a", { href: REPORT_RESPONSES_URL, target: "_blank", rel: "noopener", text: "신고 폼 응답 시트 열기" })) : null,
+      tabs, listBox),
     el("div", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "이 화면의 저장 진단" })), el("pre", { class: "diag", text: JSON.stringify(diagnostics(), null, 1) })));
   paint();
-  body.insertBefore(await adminApplicationsCard(), body.firstChild);
+  body.insertBefore(adminApplicationsCard(), body.firstChild);
 }
 
 /* ---- 03e-tester.js ---- */
@@ -3017,9 +3051,9 @@ function startDemo() {
   toast("데모 가족이에요. PIN 없이 둘러보고, 아무것도 저장되지 않아요.", null, null, 6000);
 }
 function exitDemo() { location.reload(); }
-/* 신청을 외부 양식(구글 폼 등)으로 받는 경우 package.json signupFormUrl */
-function hasForm() { return !!(SIGNUP_FORM_URL && SIGNUP_FORM_URL.startsWith("https://")); }
-function formLink() { return SIGNUP_FORM_URL && SIGNUP_FORM_URL.startsWith("https://") ? el("a", { class: "btn block", href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener", text: "신청 양식(구글 폼)으로 보내기" }) : null; }
+/* 테스터 신청은 공개 체험판(HOSTED)에서만, 공개 구글 폼으로 받는다(package.json signupFormUrl).
+   Claude 앱 버전은 이미 초대받은 사람이 쓰므로 신청 링크를 두지 않는다(v0.6.1). */
+function canApply() { return HOSTED && !!SIGNUP_FORM_URL && SIGNUP_FORM_URL.startsWith("https://"); }
 
 /* ---------- 로그인하지 않은(또는 초대받지 않은) 방문자의 첫 화면 ----------
    공개 링크로 들어온 사람은 누구나: 데모 가족 둘러보기, 테스터 신청서 만들기, 사용 가이드, Claude 로그인 안내.
@@ -3030,14 +3064,12 @@ function showGuestWelcome() {
   const hosted = HOSTED && !RT.inClaude;
   const av = el("div", { class: "buddy-avatar big" }); av.innerHTML = buddySVG(BUDDY_COLORS[0], 2);
   $("#auth").replaceChildren(el("div", { class: "fs-inner" }, av,
-    el("span", { class: "pill sample", text: "학부모 베타 테스터 모집 중" }),
+    el("span", { class: "pill sample", text: hosted ? "학부모 베타 테스터 모집 중" : "학부모 베타" }),
     el("h1", { class: "display", text: "우리 아이 곁의 진로 친구, 진로 버디" }),
     el("p", { class: "lead", text: "AI 버디가 아이의 관심과 강점을 함께 찾고, 보호자님께는 대화 내용 없이 성장 요약과 이번 주 대화 질문을 드려요. 학생은 영구 무료, 광고 없음." }),
     el("div", { class: "quick" },
       el("button", { class: "quick-btn demo", type: "button", onclick: startDemo }, el("b", { text: "데모 가족으로 1분 둘러보기" }), el("small", { text: "로그인 없이 바로. 샘플 자녀 2명으로 모든 화면을 구경해요. 저장되지 않아요." })),
-      hasForm()
-        ? el("a", { class: "quick-btn", href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener" }, el("b", { text: "베타 테스터 신청하기" }), el("small", { text: "누구나, 로그인 없이 구글 폼으로 1분이면 끝나요." }))
-        : el("button", { class: "quick-btn", type: "button", onclick: openApply }, el("b", { text: "베타 테스터 신청하기" }), el("small", { text: "누구나 신청할 수 있어요. Claude 가입 이메일만 있으면 돼요." }))),
+      canApply() ? el("a", { class: "quick-btn", href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener" }, el("b", { text: "베타 테스터 신청하기" }), el("small", { text: "누구나, 로그인 없이 구글 폼으로 1분이면 끝나요." })) : null),
     hosted
       ? el("div", { class: "callout" },
         el("p", {}, el("b", { text: "AI 버디와 대화하려면" }), " 테스터로 초대받은 뒤 Claude 앱 버전에서 보호자의 Claude 계정(무료, 만 18세 이상)으로 열어야 해요. 여기서는 AI 대화 없이 퀴즈·기록·스탬프·보호자 모드를 이 브라우저에 저장하며 써 볼 수 있어요."),
@@ -3057,135 +3089,22 @@ function showGuestWelcome() {
   showScreen("#auth");
 }
 
-/* ---------- 테스터 신청 ---------- */
-const APPLY_TAG = "#진로버디-테스터신청";
-function contactLine() { return SIGNUP_CONTACT ? SIGNUP_CONTACT : "모집 글에 안내된 연락처(카페 쪽지)"; }
-function applicationText(a) {
-  return [`[진로 버디 베타 테스터 신청] ${APPLY_TAG}`,
-    `호칭/닉네임: ${a.name}`, `Claude 가입 이메일: ${a.email}`, `자녀: ${a.kids || "-"}`, `희망 방식: ${a.level === "editor" ? "정식 테스터(기록을 계정에 저장)" : "체험 테스터(이 브라우저에 저장)"}`,
-    `사용 기기: ${a.device || "-"}`, `알게 된 곳: ${a.from || "-"}`, `하고 싶은 말: ${a.memo || "-"}`, `신청일: ${a.at.slice(0, 10)}`,
-    `#DATA ${JSON.stringify({ name: a.name, email: a.email, kids: a.kids, level: a.level, device: a.device, from: a.from, memo: a.memo, at: a.at })}`].join("\n");
-}
-function parseApplications(text) {
-  const out = [];
-  for (const m of String(text).matchAll(/#DATA (\{[^\n]*\})/g)) { try { const o = JSON.parse(m[1]); if (o && /@/.test(o.email || "")) out.push(o); } catch { /* 건너뜀 */ } }
-  if (out.length) return out;
-  // 형식 없이 붙여넣은 경우: 이메일만이라도 뽑는다
-  for (const m of String(text).matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) out.push({ name: "", email: m[0], level: "viewer", at: new Date().toISOString() });
-  return out;
-}
-function canStoreApply() { return !DEMO && !!RT.db && !!RT.uid && !RT.readOnly && !RT.lost; }
-function openApply() {
-  if (hasForm() && !canStoreApply()) {
-    // 로그인 전·보기 권한 방문자는 앱에 저장할 수 없으니 공개 구글 폼으로 바로 안내한다
-    openSheet("베타 테스터 신청", el("div", { class: "sheet-body-inner" },
-      el("p", {}, el("b", { text: "누구나 신청할 수 있어요." }), " 로그인 없이 구글 폼으로 1분이면 끝나요. 운영자가 확인 후 적어 주신 이메일로 Claude 초대를 보내 드려요."),
-      el("a", { class: "btn primary block", href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener", text: "구글 폼으로 신청하기" }),
-      el("p", { class: "tiny muted", text: "신청 정보는 운영자만 볼 수 있고, 초대와 테스트 안내에만 쓰고 베타가 끝나면 지워요." }),
-      el("button", { class: "btn small ghost", type: "button", text: "처음 화면으로", onclick: () => { closeSheet(); if (RT.guest && !DEMO) showGuestWelcome(); } })));
-    return;
-  }
-  const f = el("form", { class: "sheet-body-inner", novalidate: true });
-  const v = (id, attrs = {}) => el("input", { id, ...attrs });
-  const level = el("div", { class: "chips", id: "apLevel" },
-    el("button", { type: "button", class: "chip on", "data-v": "viewer", text: "체험 테스터" }),
-    el("button", { type: "button", class: "chip", "data-v": "editor", text: "정식 테스터" }));
-  level.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; $$(".chip", level).forEach((c) => c.classList.remove("on")); b.classList.add("on"); });
-  f.append(
-    el("p", { text: "누구나 신청할 수 있어요. 아래를 적어 보내주시면 운영자가 확인 후 Claude 이메일로 초대해 드려요." }),
-    el("label", { class: "field", for: "apName" }, "호칭 또는 카페 닉네임", v("apName", { maxlength: "30", placeholder: "예: 하람맘" })),
-    el("label", { class: "field", for: "apEmail" }, "Claude에 가입한 이메일 (초대에 필요)", v("apEmail", { type: "email", maxlength: "80", placeholder: "예: name@gmail.com", autocomplete: "email" })),
-    el("label", { class: "field", for: "apKids" }, "자녀 학년 (선택)", v("apKids", { maxlength: "40", placeholder: "예: 초5, 중2" })),
-    el("fieldset", { class: "field" }, el("legend", { text: "희망 방식" }), level,
-      el("p", { class: "hint", text: "체험: 모든 기능을 쓰고 기록은 그 브라우저에 저장돼요. 정식: 기록이 Claude 계정에 저장돼 기기를 바꿔도 이어지지만, 운영자가 '편집자'로 초대해야 해서 인원이 제한돼요." })),
-    el("label", { class: "field", for: "apDevice" }, "주로 쓸 기기 (선택)", el("select", { id: "apDevice" }, ...["", "휴대폰(안드로이드)", "휴대폰(아이폰)", "태블릿", "컴퓨터"].map((x) => el("option", { value: x, text: x || "선택 안 함" })))),
-    el("label", { class: "field", for: "apFrom" }, "알게 된 곳 (선택)", v("apFrom", { maxlength: "40", placeholder: "예: ○○맘카페" })),
-    el("label", { class: "field", for: "apMemo" }, "하고 싶은 말 (선택)", el("textarea", { id: "apMemo", maxlength: "300", placeholder: "궁금한 점이나 기대하는 점" })),
-    el("label", { class: "check", for: "apAgree" }, el("input", { type: "checkbox", id: "apAgree" }), "만 18세 이상 보호자이며, 이메일은 초대와 테스트 안내에만 쓰이고 베타 종료 후 지운다는 데 동의해요"),
-    el("p", { class: "ob-error", id: "apErr", role: "alert" }),
-    el("button", { class: "btn primary block", type: "submit", text: "신청하기" }));
-  f.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const err = (m) => { $("#apErr").textContent = m; };
-    const a = { id: uid(), name: $("#apName").value.trim(), email: $("#apEmail").value.trim().toLowerCase(), kids: $("#apKids").value.trim(), level: $(".chip.on", level).dataset.v, device: $("#apDevice").value, from: $("#apFrom").value.trim(), memo: $("#apMemo").value.trim(), at: new Date().toISOString(), status: "new" };
-    if (!a.name) return err("호칭이나 닉네임을 적어주세요.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email)) return err("Claude에 가입한 이메일을 정확히 적어주세요.");
-    if (!$("#apAgree").checked) return err("동의 항목을 확인해 주세요.");
-    try { localStorage.setItem("career-buddy-application", JSON.stringify(a)); } catch { /* 무시 */ }
-    const btn = $("button[type=submit]", f); btn.disabled = true; btn.textContent = "보내는 중…";
-    if (canStoreApply()) {
-      try {
-        const ref = RT.db.doc(`applications/${RT.uid}`);
-        await timeout(ref.set({ items: [a], updatedAt: a.at }), 15000, "apply");
-        closeSheet(); toast("신청을 접수했어요. 운영자가 확인 후 초대해 드려요.", null, null, 6000); return;
-      } catch (e2) { logErr("apply", e2); }
-    }
-    showApplyCopy(a);
-  });
-  openSheet("베타 테스터 신청", f);
-}
-function showApplyCopy(a) {
-  const txt = applicationText(a);
-  const ta = el("textarea", { readonly: true, style: "min-height:180px" }); ta.value = txt;
-  openSheet("신청서를 보내주세요", el("div", { class: "sheet-body-inner" },
-    el("p", {}, el("b", { text: "거의 다 됐어요!" }), " 아래 신청서를 복사해서 ", el("b", { text: contactLine() }), "로 보내주세요. 운영자가 확인하면 Claude 이메일로 초대가 가요."),
-    ta, formLink(),
-    el("button", { class: "btn primary block", type: "button", text: "신청서 복사", onclick: async () => { try { await navigator.clipboard.writeText(txt); toast("복사했어요. 쪽지에 붙여넣어 보내주세요."); } catch { ta.select(); toast("길게 눌러 전체 선택 후 복사해 주세요."); } } }),
-    el("p", { class: "tiny muted", text: "초대 메일이 오면 메일의 버튼으로 앱을 열고 같은 Claude 계정으로 로그인하면 돼요. 그 전에도 '데모 가족으로 둘러보기'는 바로 해볼 수 있어요." }),
-    el("button", { class: "btn small ghost", type: "button", text: "처음 화면으로", onclick: () => { closeSheet(); if (RT.guest && !DEMO) showGuestWelcome(); } })));
-}
-
-/* ---------- 관리자: 테스터 신청 관리 ---------- */
-async function adminApplicationsCard() {
-  const card = el("div", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "테스터 신청" }), el("span", { class: "muted tiny", text: "불러오는 중…" })));
-  let rows = [];
-  try {
-    const q = await timeout(RT.db.collection("applications").get(), 15000, "applications");
-    rows = q.docs.flatMap((d) => (clone(d.data()).items || []).map((it) => ({ ...it, doc: d.id })));
-  } catch (e) { logErr("applications", e); }
-  rows.sort((a, b) => (a.at < b.at ? 1 : -1));
-  const ST = { new: "대기", invited: "초대함", hold: "보류" };
-  const list = el("div", { class: "report-list" });
-  const save = async (r, patch) => {
-    const ref = RT.db.doc(`applications/${r.doc}`); const snap = await ref.get();
-    const items = snap.exists ? clone(snap.data().items || []) : [];
-    const k = items.findIndex((x) => x.id === r.id); if (k < 0) return;
-    items[k] = { ...items[k], ...patch }; await ref.set({ items, updatedAt: new Date().toISOString() });
-    Object.assign(r, patch);
-  };
-  const paint = () => list.replaceChildren(...(rows.length ? rows.map((r) => el("article", { class: "record" },
-    el("div", { class: "r-top" }, el("span", { text: `${String(r.at).slice(0, 10)} · ${r.level === "editor" ? "정식(편집자)" : "체험(보기)"}${r.from ? ` · ${r.from}` : ""}` }), el("span", { class: `pill st-${r.status === "invited" ? "done" : r.status === "hold" ? "seen" : "new"}`, text: ST[r.status || "new"] })),
-    el("h3", { text: `${r.name || "(이름 없음)"} · ${r.email}` }),
-    r.kids || r.memo ? el("p", { class: "tiny", text: [r.kids && `자녀 ${r.kids}`, r.device, r.memo].filter(Boolean).join(" · ") }) : null,
-    el("div", { class: "row-btns" }, ...Object.entries(ST).map(([k, l]) => el("button", { class: "btn small" + ((r.status || "new") === k ? " primary" : ""), type: "button", text: l, onclick: async () => { try { await save(r, { status: k, statusAt: new Date().toISOString() }); paint(); } catch (e) { logErr("apply status", e); toast("바꾸지 못했어요."); } } })),
-      el("button", { class: "btn small ghost", type: "button", text: "이메일 복사", onclick: () => navigator.clipboard.writeText(r.email).then(() => toast("복사했어요")).catch(() => {}) })))) : [el("p", { class: "empty", text: "아직 신청이 없어요. 쪽지로 받은 신청서는 아래에 붙여넣어 추가하세요." })]));
-  const copyEmails = (lv) => { const em = rows.filter((r) => (r.status || "new") === "new" && (r.level || "viewer") === lv).map((r) => r.email); if (!em.length) return toast("대기 중인 신청이 없어요."); navigator.clipboard.writeText(em.join(", ")).then(() => toast(`${em.length}명 이메일을 복사했어요`)).catch(() => {}); };
-  const paste = el("textarea", { placeholder: "쪽지로 받은 신청서를 그대로 붙여넣기(여러 개 가능)", style: "min-height:90px" });
-  if (SIGNUP_RESPONSES_URL && SIGNUP_RESPONSES_URL.startsWith("https://")) card.append(el("div", { class: "callout" },
-    el("p", {}, el("b", { text: "구글 폼 신청은 응답 시트에 쌓여요." }), " 로그인 전 방문자와 보기 권한 사용자의 신청은 여기 목록이 아니라 시트에서 확인해요. 시트의 이메일 열을 아래에 붙여넣으면 이 목록에도 추가돼요."),
-    el("a", { class: "btn small", href: SIGNUP_RESPONSES_URL, target: "_blank", rel: "noopener", text: "구글 폼 응답 시트 열기" })));
-  card.querySelector(".muted").textContent = `대기 ${rows.filter((r) => (r.status || "new") === "new").length} · 초대 ${rows.filter((r) => r.status === "invited").length}`;
-  card.append(
+/* ---------- 관리자: 테스터 신청(구글 폼 응답 시트) ----------
+   신청은 공개 구글 폼 → 운영자 개인 구글 시트. 매일 정기 작업이 필수 항목·중복·이상 신호를 검토해
+   초대 목록을 만들어 알리고, 초대는 운영자가 claude.ai 공유 메뉴에서 한다(외부 이메일 초대는 도구로 할 수 없음). */
+function adminApplicationsCard() {
+  const sheet = SIGNUP_RESPONSES_URL && SIGNUP_RESPONSES_URL.startsWith("https://");
+  return el("div", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "테스터 신청" })),
+    el("p", { class: "tiny", text: "신청은 공개 체험판의 구글 폼으로 받아요. 매일 저녁 신청을 검토해(필수 항목·중복·이상 신호) 초대할 목록을 알려드려요." }),
+    el("div", { class: "row-btns" },
+      sheet ? el("a", { class: "btn small", href: SIGNUP_RESPONSES_URL, target: "_blank", rel: "noopener", text: "구글 폼 응답 시트 열기" }) : null,
+      SIGNUP_FORM_URL ? el("a", { class: "btn small ghost", href: SIGNUP_FORM_URL, target: "_blank", rel: "noopener", text: "신청 폼 보기" }) : null),
     el("details", {}, el("summary", { text: "초대하는 방법" }), el("ol", { class: "steps tiny" },
-      el("li", { text: "아래 '대기 중 이메일 복사'를 누른다." }),
+      el("li", { text: "검토 알림의 초대 목록(이메일)을 복사한다." }),
       el("li", { text: "claude.ai에서 이 앱(진로 버디 베타) 페이지의 '공유' 메뉴를 연다." }),
       el("li", { text: "이메일을 붙여넣고 권한을 고른다: 체험 = 보기(Viewer), 정식 = 편집자(Editor, 페이지 수정 권한도 생기니 믿을 수 있는 분만)." }),
-      el("li", { text: "초대를 보내고, 여기서 상태를 '초대함'으로 바꾼다." }))),
-    el("div", { class: "row-btns" },
-      el("button", { class: "btn small", type: "button", text: "대기 중 체험 이메일 복사", onclick: () => copyEmails("viewer") }),
-      el("button", { class: "btn small", type: "button", text: "대기 중 정식 이메일 복사", onclick: () => copyEmails("editor") })),
-    list, paste,
-    el("button", { class: "btn small", type: "button", text: "붙여넣은 신청서 추가", onclick: async () => {
-      const found = parseApplications(paste.value);
-      if (!found.length) return toast("신청서에서 이메일을 찾지 못했어요.");
-      const id = `m-${Date.now().toString(36)}`;
-      const items = found.map((o) => ({ id: uid(), name: o.name || "", email: String(o.email).toLowerCase(), kids: o.kids || "", level: o.level === "editor" ? "editor" : "viewer", device: o.device || "", from: o.from || "", memo: o.memo || "", at: o.at || new Date().toISOString(), status: "new", via: "paste" }));
-      try { await RT.db.doc(`applications/${id}`).set({ items, updatedAt: new Date().toISOString() }); rows.unshift(...items.map((x) => ({ ...x, doc: id }))); paste.value = ""; paint(); toast(`${items.length}건 추가했어요`); }
-      catch (e) { logErr("apply paste", e); toast("추가하지 못했어요."); }
-    } }),
-    el("p", { class: "tiny muted", text: "신청 정보(이메일)는 초대에만 쓰고, 베타가 끝나면 지워요. 이 목록은 앱 주인만 볼 수 있어요(편집자로 초대한 테스터도 못 봐요)." }));
-  paint();
-  return card;
+      el("li", { text: "초대를 보냈다고 Claude에게 알려주면 검토 기록에 '초대함'으로 남겨요." }))),
+    el("p", { class: "tiny muted", text: "신청 정보(이메일)는 초대에만 쓰고, 베타가 끝나면 시트와 검토 기록을 지워요." }));
 }
 
 /* ---- 04-app.js ---- */

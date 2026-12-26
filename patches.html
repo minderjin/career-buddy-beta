@@ -26,7 +26,14 @@ details p{margin:4px 0}.k{font-weight:700;color:var(--ink)}
 </style></head><body><main>
 <h1>진로 버디 패치 노트</h1>
 <p class="lead">사용자 신고와 테스트로 찾은 문제를 어떻게 고쳤는지 모두 공개해요. 신고 내용·계정·대화는 공개하지 않고 요약만 적어요.</p>
-<div class="now">현재 베타: <b>v0.6.0-beta.1</b> · 마지막 갱신 2026-12-26</div>
+<div class="now">현재 베타: <b>v0.6.1-beta.1</b> · 마지막 갱신 2026-12-26</div>
+
+<article class="rel" id="v0-6-1-beta-1">
+  <header><h2>v0.6.1-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">버그 수정</span><time>2026-12-26</time></header>
+  <p class="title">초대받은 앱에서 신청 기능 정리</p>
+  <ul><li><b>정리</b> 초대받은 분이 쓰는 Claude 앱 버전에서 테스터 신청 버튼과 앱 안 신청서를 없앴어요. 신청은 공개 체험판의 구글 폼으로만 받아요.</li><li><b>안내 링크</b> 앱의 &#39;사용 가이드&#39;와 &#39;업데이트 소식&#39;이 누구나 열 수 있는 공개 체험판 페이지로 연결돼요.<details><summary>원인과 해결</summary><p><span class="k">원인</span> 초대받은 테스터에게는 운영자만 볼 수 있는 페이지로 연결되어 열리지 않았어요.</p><p><span class="k">해결</span> 공개 체험판의 안내·패치 노트 페이지로 바꿨어요.</p></details></li></ul>
+  <footer>테스트: 전체 흐름 통과 · Claude 연결 통과(신청 링크 없음 확인) · pages 통과 · 안전 회귀 16/16 · 데이터 이전 통과</footer>
+</article>
 
 <article class="rel" id="v0-6-0-beta-1">
   <header><h2>v0.6.0-beta.1</h2><span class="pill ok">배포됨</span><span class="pill">기능 추가</span><time>2026-12-26</time></header>
